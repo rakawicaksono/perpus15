@@ -1,0 +1,16 @@
+{
+  "name": "Perpustakaan SMAN 15 Kota Tangerang",
+  "short_name": "Library SMAN 15",
+  "description": "Pinjam buku dengan QR Code, reservasi, ulasan, dan layanan perpustakaan sekolah.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f3",
+  "theme_color": "#1e4d8c",
+  "lang": "id",
+  "icons": [
+    { "src": "public/asset/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "public/asset/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "public/asset/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

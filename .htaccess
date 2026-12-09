@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteRule ^api/config\.php$ - [F,L]
+RewriteRule ^api/([A-Za-z0-9_-]+)/?$ public/api/index.php?endpoint=$1 [QSA,L]

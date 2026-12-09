@@ -1,0 +1,14 @@
+{
+  "name": "sipus-sman15-tangerang",
+  "version": "3.0.0",
+  "description": "Sistem Informasi Perpustakaan Berbasis Web dengan QR Code - SMAN 15 Kota Tangerang",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT"
+}

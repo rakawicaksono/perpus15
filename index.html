@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Library SMAN 15 Kota Tangerang</title>
+  <meta name="theme-color" content="#1e4d8c">
+  <meta name="description" content="Sistem Informasi Perpustakaan SMAN 15 Kota Tangerang - pinjam buku dengan QR Code, reservasi, ulasan, dan lainnya.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="public/asset/icon-192.png">
+  <link rel="apple-touch-icon" href="public/asset/icon-192.png">
+  <script src="public/boot.js"></script>
+  <link rel="stylesheet" href="public/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="public/vendor/fontawesome/css/all.min.css">
+  <script src="public/vendor/js/html5-qrcode.min.js"></script>
+  <script src="public/vendor/js/qrcode.min.js"></script>
+  <script src="public/vendor/js/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="public/index.css?v=4">
+  <link rel="stylesheet" href="public/sipus.css?v=3">
+  <link rel="stylesheet" href="public/modern.css?v=3">
+  <script>
+    // Terapkan tema lebih awal agar tidak ada kedipan warna saat halaman dimuat
+    (function() {
+      try {
+        var saved = localStorage.getItem('libraryTheme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+
+<header id="main-header">
+  <div class="nav-inner">
+    <div class="logo-wrap" id="logo-wrap">
+      <div class="logo-icon hidden" id="logo-icon-default"><i class="fa-solid fa-book-open"></i></div>
+      <img id="logo-img-custom" src="public/asset/logo sman 15.jpeg" alt="Logo" class="logo-img-custom" onerror="this.classList.add('hidden'); document.getElementById('logo-icon-default').classList.remove('hidden');">
+      <div>
+        <div class="logo-title">Library</div>
+        <div class="logo-sub">SMAN 15 Kota Tangerang</div>
+      </div>
+      <label id="logo-upload-btn" class="hidden" title="Ganti Logo" style="cursor:pointer; margin-left:6px; font-size:13px; color:var(--primary); display:flex; align-items:center;">
+        <i class="fa-solid fa-camera"></i>
+        <input type="file" id="logo-file-input" accept="image/*" style="display:none;">
+      </label>
+    </div>
+    <nav id="main-nav">
+      <span class="nav-indicator" id="nav-indicator"></span>
+      <a href="#beranda" class="nav-link active">Beranda</a>
+      <a href="#" class="nav-link hidden" id="nav-dashboard">Dashboard</a>
+      <a href="#" class="nav-link hidden" id="nav-laporan">Laporan</a>
+      <a href="#katalog" class="nav-link">Katalog</a>
+      <a href="#kontak" class="nav-link">Kontak</a>
+    </nav>
+    <div class="nav-right">
+      <div class="notif-wrap">
+        <button class="notif-bell hidden" id="notif-bell" title="Notifikasi" type="button">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notif-bell-count hidden" id="notif-bell-count">0</span>
+        </button>
+        <div class="notif-panel hidden" id="notif-panel">
+          <div class="notif-panel-head"><span>Notifikasi</span><button type="button" id="notif-clear">Bersihkan</button></div>
+          <div id="notif-panel-list"></div>
+        </div>
+      </div>
+      <div class="user-chip hidden" id="user-chip">
+        <div class="user-avatar" id="user-avatar-nav">A</div>
+        <span id="user-name-nav">User</span>
+        <span class="role-badge" id="role-badge-nav">Admin</span>
+      </div>
+      <button class="btn-nav-login" id="btn-login-nav"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<section id="beranda" class="hero-section">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-bookmark"></i> Sistem Perpustakaan Digital</div>
+    <h1 class="hero-title">Temukan Ilmu,<br><span class="hero-accent">Tanpa Batas</span></h1>
+    <p class="hero-desc">Portal perpustakaan SMAN 15 Kota Tangerang dengan teknologi QR Code. Pinjam buku, pantau koleksi, dan kelola perpustakaan dalam satu platform yang mudah digunakan.</p>
+    <div class="hero-actions">
+      <a href="#katalog" class="btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Jelajahi Katalog</a>
+      <button class="btn-ghost" id="hero-login-btn"><i class="fa-solid fa-user"></i> Masuk Sekarang</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="book-stack">
+      <div class="book-3d b1"><i class="fa-solid fa-flask"></i><span>Sains</span></div>
+      <div class="book-3d b2"><i class="fa-solid fa-code"></i><span>Teknologi</span></div>
+      <div class="book-3d b3"><i class="fa-solid fa-feather-pointed"></i><span>Sastra</span></div>
+      <div class="book-3d b4"><i class="fa-solid fa-globe"></i><span>Sosial</span></div>
+      <div class="floating-qr"><i class="fa-solid fa-qrcode"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FITUR PERPUSTAKAAN ===== -->
+<section id="fitur" class="fitur-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Layanan <span class="gradient-text">Perpustakaan</span></h2>
+      <p>Berbagai fasilitas dan layanan modern untuk mendukung kegiatan belajar siswa</p>
+    </div>
+    <div class="fitur-grid">
+      <div class="fitur-card">
+        <div class="fitur-icon fi-blue"><i class="fa-solid fa-qrcode"></i></div>
+        <h3>Pinjam via QR</h3>
+        <p>Sistem peminjaman cepat menggunakan QR Code — tanpa antri panjang.</p>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon fi-green"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <h3>Katalog Digital</h3>
+        <p>Cari dan temukan ribuan buku koleksi perpustakaan kapan saja dan di mana saja.</p>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon fi-amber"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Laporan Real-time</h3>
+        <p>Pustakawan dapat memantau statistik peminjaman dan pengembalian secara langsung.</p>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon fi-purple"><i class="fa-solid fa-bookmark"></i></div>
+        <h3>Reservasi Buku</h3>
+        <p>Buku sedang habis? Pesan dan antre secara online, kamu diberi tahu saat bukunya siap.</p>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon fi-amber"><i class="fa-solid fa-door-open"></i></div>
+        <h3>Buku Tamu Digital</h3>
+        <p>Kunjungan anggota tercatat otomatis sehingga ramainya perpustakaan mudah dipantau.</p>
+      </div>
+      <div class="fitur-card">
+        <div class="fitur-icon fi-blue"><i class="fa-solid fa-lightbulb"></i></div>
+        <h3>Usulan Buku</h3>
+        <p>Usulkan buku yang belum ada. Petugas akan meninjau dan menambah koleksi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PENGUMUMAN (diisi sipus.js) ===== -->
+<section id="pengumuman" class="sp-ann-section hidden">
+  <div class="container">
+    <div class="section-header">
+      <h2>Pengumuman <span class="gradient-text">Terbaru</span></h2>
+      <p>Kabar dan informasi terbaru dari perpustakaan sekolah</p>
+    </div>
+    <div class="sp-ann-grid" id="pengumuman-beranda"></div>
+  </div>
+</section>
+
+<!-- ===== ATURAN PEMINJAMAN ===== -->
+<section id="info-perpustakaan" class="info-section">
+    <div class="info-grid info-grid-single">
+      <!-- Aturan Peminjaman -->
+      <div class="info-card aturan-card">
+        <div class="info-card-header">
+          <div class="info-card-icon ic-green"><i class="fa-solid fa-book-open-reader"></i></div>
+          <h3>Aturan Peminjaman</h3>
+        </div>
+        <ul class="aturan-list">
+          <li><i class="fa-solid fa-check"></i><span>Maksimal <strong>3 buku</strong> per anggota</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Durasi pinjam <strong>7 hari</strong> per buku</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Denda <strong>Rp 10.000/hari</strong> untuk keterlambatan</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Maksimal <strong>2 reservasi</strong>, buku ditahan <strong>2 hari</strong> setelah siap</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Buku rusak/hilang wajib diganti</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WELCOME BANNER (shown after login) -->
+<section id="welcome-banner" class="welcome-banner hidden">
+  <div class="wb-bg-shapes">
+    <div class="wb-shape s1"></div>
+    <div class="wb-shape s2"></div>
+    <div class="wb-shape s3"></div>
+  </div>
+  <div class="wb-inner">
+    <div class="wb-left">
+      <div class="wb-greeting-row">
+        <div class="wb-avatar-lg" id="wb-avatar">A</div>
+        <div>
+          <div class="wb-greeting" id="wb-greeting">Selamat datang kembali,</div>
+          <div class="wb-username" id="wb-username">User</div>
+          <div class="wb-role-tag" id="wb-role-tag">Siswa</div>
+        </div>
+      </div>
+      <p class="wb-quote" id="wb-quote">"Membaca adalah jendela dunia — setiap buku membawa petualangan baru."</p>
+      <div class="wb-actions" id="wb-quick-actions">
+        <a href="#dashboard" class="wb-btn wb-btn-ghost" id="wb-dashboard-btn"><i class="fa-solid fa-chart-simple"></i> Lihat Dashboard</a>
+        <a href="#katalog" class="wb-btn wb-btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Jelajahi Katalog</a>
+      </div>
+    </div>
+    <div class="wb-right">
+      <div class="wb-stats-row" id="wb-stats-row"></div>
+      <div class="wb-today">
+        <div class="wb-today-header"><i class="fa-solid fa-calendar-day"></i> Hari Ini</div>
+        <div class="wb-today-date" id="wb-today-date">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page-section hidden">
+  <div class="container">
+    <div class="section-header">
+      <h2>Dashboard <span class="gradient-text" id="nama-siswa">User</span></h2>
+      <p id="dashboard-subtitle">Selamat datang di panel perpustakaan</p>
+    </div>
+ 
+    <!-- ADMIN STATS -->
+    <div class="admin-stats-grid hidden" id="admin-stats">
+      <div class="stat-card sc-blue">
+        <div class="sc-icon"><i class="fa-solid fa-book"></i></div>
+        <div class="sc-info"><div class="sc-num" id="sc-total-books">0</div><div class="sc-label">Total Buku</div></div>
+      </div>
+      <div class="stat-card sc-green">
+        <div class="sc-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="sc-info"><div class="sc-num" id="sc-total-members">0</div><div class="sc-label">Total Anggota</div></div>
+      </div>
+      <div class="stat-card sc-yellow">
+        <div class="sc-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div class="sc-info"><div class="sc-num" id="sc-active-borrows">0</div><div class="sc-label">Buku Dipinjam</div></div>
+      </div>
+      <div class="stat-card sc-red">
+        <div class="sc-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="sc-info"><div class="sc-num" id="sc-low-stock">0</div><div class="sc-label">Stok Kritis</div></div>
+      </div>
+    </div>
+ 
+    <!-- ADMIN PANEL TABS -->
+    <div class="dashboard-tabs hidden" id="admin-tabs">
+      <button class="tab-btn active" onclick="switchTab('peminjaman', this)"><i class="fa-solid fa-list-check"></i> Peminjaman Aktif</button>
+      <button class="tab-btn" onclick="switchTab('tambah-buku', this)"><i class="fa-solid fa-plus"></i> <span id="tab-label-tambah-buku">Tambah Buku</span></button>
+      <button class="tab-btn" onclick="switchTab('manajemen-user', this)"><i class="fa-solid fa-users-gear"></i> Manajemen User</button>
+      <button class="tab-btn" onclick="switchTab('manajemen-kategori', this)"><i class="fa-solid fa-tags"></i> Manajemen Kategori</button>
+      <button class="tab-btn hidden" id="tab-btn-kirim-laporan" onclick="switchTab('kirim-laporan', this)"><i class="fa-solid fa-paper-plane"></i> Kirim ke Kepala Sekolah</button>
+      <button class="tab-btn hidden" id="tab-btn-laporan-masuk" onclick="switchTab('laporan-masuk', this)"><i class="fa-solid fa-inbox"></i> Laporan Masuk</button>
+      <button class="tab-btn" onclick="switchTab('layanan', this)"><i class="fa-solid fa-layer-group"></i> Layanan &amp; Statistik</button>
+      <button class="btn-scan-qr" id="btn-scan-qr"><i class="fa-solid fa-qrcode"></i> Scan QR</button>
+    </div>
+
+    <!-- NON-ADMIN (Siswa/Guru) TABS -->
+    <div class="dashboard-tabs hidden" id="student-tabs">
+      <button class="tab-btn active" onclick="switchTab('tambah-buku', this)"><i class="fa-solid fa-book"></i> Katalog</button>
+    </div>
+
+    <!-- READ-ONLY BANNER UNTUK KEPALA SEKOLAH -->
+    <div class="readonly-banner hidden" id="readonly-banner">
+      <i class="fa-solid fa-circle-info"></i>
+      Anda login sebagai <strong>Kepala Sekolah</strong> — akses ini bersifat lihat saja (read-only), tidak dapat menambah, mengubah, atau menghapus data.
+    </div>
+ 
+    <!-- TAB: LAYANAN & STATISTIK (diisi sipus.js) -->
+    <div class="tab-panel hidden" id="tab-layanan">
+      <div id="sipus-root-admin"></div>
+    </div>
+
+    <!-- TAB: PEMINJAMAN AKTIF -->
+    <div class="tab-panel active" id="tab-peminjaman">
+      <div class="panel-header">
+        <h3>📋 Data Peminjaman Aktif</h3>
+        <p>Kelola buku yang sedang dipinjam oleh siswa dan guru.</p>
+      </div>
+      <div class="borrow-list" id="daftar-semua-pinjaman"></div>
+    </div>
+ 
+    <!-- TAB: TAMBAH BUKU -->
+    <div class="tab-panel hidden" id="tab-tambah-buku">
+      <div class="form-card">
+        <h3><i class="fa-solid fa-book-medical"></i> Tambah Buku Baru</h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Judul Buku *</label>
+            <input type="text" id="input-judul-buku" placeholder="Masukkan judul buku" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Pengarang *</label>
+            <input type="text" id="input-pengarang-buku" placeholder="Nama pengarang" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Kategori *</label>
+            <select id="input-kategori-buku" class="form-input">
+              <option value="">Pilih Kategori</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Stok *</label>
+            <input type="number" id="input-stok-buku" placeholder="0" class="form-input" min="1">
+          </div>
+          <div class="form-group">
+            <label>Penerbit</label>
+            <input type="text" id="input-penerbit-buku" placeholder="Nama penerbit" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Tahun Terbit</label>
+            <input type="number" id="input-tahun-buku" placeholder="Contoh: 2023" class="form-input" min="1900" max="2099">
+          </div>
+          <div class="form-group" style="grid-column: 1/-1;">
+            <label>ISBN / ISSN</label>
+            <input type="text" id="input-isbn-buku" placeholder="Contoh: 978-602-xxx-xxx" class="form-input">
+          </div>
+          <div class="form-group" style="grid-column: 1/-1;">
+            <label>Cover Buku (Opsional)</label>
+            <div class="cover-input-group">
+              <div class="cover-tabs">
+                <button type="button" class="cover-tab active" onclick="switchCoverTab('url-tambah', this)"><i class="fa-solid fa-link"></i> URL</button>
+                <button type="button" class="cover-tab" onclick="switchCoverTab('upload-tambah', this)"><i class="fa-solid fa-upload"></i> Upload File</button>
+              </div>
+              <div id="url-tambah" class="cover-tab-panel">
+                <input type="text" id="input-cover-buku" placeholder="Paste URL langsung atau link Google Images..." class="form-input">
+                <p class="cover-hint"><i class="fa-solid fa-lightbulb"></i> Bisa paste link dari Google Images (otomatis diekstrak), atau klik kanan gambar → "Salin alamat gambar"</p>
+              </div>
+              <div id="upload-tambah" class="cover-tab-panel hidden">
+                <label class="file-upload-zone" id="upload-zone-tambah">
+                  <input type="file" id="input-cover-file-tambah" accept="image/*" style="display:none;">
+                  <div class="upload-zone-inner">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Klik atau drag & drop gambar di sini</span>
+                    <small>JPG, PNG, WEBP (maks 2MB)</small>
+                  </div>
+                  <img id="preview-tambah" class="upload-preview hidden" alt="Preview">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="btn-tambah-buku" class="btn-primary" style="margin-top:16px; width:100%;"><i class="fa-solid fa-plus"></i> Tambah ke Katalog</button>
+      </div>
+    </div>
+ 
+    <!-- TAB: MANAJEMEN USER -->
+    <div class="tab-panel hidden" id="tab-manajemen-user">
+      <div class="panel-header">
+        <h3>👥 Daftar Anggota Perpustakaan</h3>
+        <p>Pantau anggota dan ubah password akun admin melalui baris akun admin.</p>
+      </div>
+
+      <!-- FORM TAMBAH ANGGOTA (ADMIN) -->
+      <div class="form-card" style="margin-bottom:24px;">
+        <h3><i class="fa-solid fa-user-plus"></i> <span id="anggota-form-title">Tambah Anggota Baru</span></h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Role *</label>
+            <select id="input-role-anggota" class="form-input">
+              <option value="siswa">Siswa</option>
+              <option value="kepala-sekolah">Kepala Sekolah</option>
+              <option value="guru">Guru</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="label-nis-anggota">NIS *</label>
+            <input type="text" id="input-nis-anggota" placeholder="Masukkan NIS" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Nama Lengkap *</label>
+            <input type="text" id="input-nama-anggota" placeholder="Masukkan nama lengkap" class="form-input">
+          </div>
+          <div class="form-group">
+            <label id="label-password-anggota">Password (opsional untuk Siswa/Guru)</label>
+            <input type="password" id="input-password-anggota" placeholder="Kosongkan jika tidak perlu" class="form-input" minlength="6" maxlength="100" autocomplete="new-password">
+          </div>
+        </div>
+        <input type="hidden" id="edit-anggota-id" value="">
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button class="btn-primary" id="btn-tambah-anggota" style="flex:1;">
+            <i class="fa-solid fa-user-plus"></i> <span id="anggota-btn-label">Tambah Anggota</span>
+          </button>
+          <button class="btn-secondary hidden" id="btn-batal-edit-anggota" type="button">
+            <i class="fa-solid fa-xmark"></i> Batal
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap-laporan" style="margin-bottom:18px;">
+        <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:14px;"></i>
+        <input type="text" id="user-search" class="form-input laporan-search-input" placeholder="Cari nama, NIS/NUPTK, atau username...">
+      </div>
+      <div id="user-list-container"></div>
+    </div>
+
+    <!-- TAB: MANAJEMEN KATEGORI -->
+    <div class="tab-panel hidden" id="tab-manajemen-kategori">
+      <div class="panel-header">
+        <h3>🏷️ Manajemen Kategori Buku</h3>
+        <p>Tambah, ubah, atau hapus kategori buku yang tersedia di katalog.</p>
+      </div>
+
+      <!-- FORM TAMBAH/EDIT KATEGORI -->
+      <div class="form-card" style="margin-bottom:24px;">
+        <h3><i class="fa-solid fa-tag"></i> <span id="kategori-form-title">Tambah Kategori Baru</span></h3>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Nama Kategori *</label>
+            <input type="text" id="input-nama-kategori" placeholder="Contoh: Biografi" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Keterangan</label>
+            <input type="text" id="input-keterangan-kategori" placeholder="Deskripsi singkat kategori (opsional)" class="form-input">
+          </div>
+        </div>
+        <input type="hidden" id="edit-kategori-id" value="">
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <button class="btn-primary" id="btn-simpan-kategori" style="flex:1;">
+            <i class="fa-solid fa-plus"></i> <span id="kategori-btn-label">Tambah Kategori</span>
+          </button>
+          <button class="btn-secondary hidden" id="btn-batal-edit-kategori" type="button">
+            <i class="fa-solid fa-xmark"></i> Batal
+          </button>
+        </div>
+      </div>
+
+      <div id="kategori-list-container"></div>
+    </div>
+
+    <!-- TAB: KIRIM LAPORAN KE KEPALA SEKOLAH (khusus admin) -->
+    <div class="tab-panel hidden" id="tab-kirim-laporan">
+      <div class="panel-header">
+        <h3>📤 Kirim Laporan ke Kepala Sekolah</h3>
+        <p>Kirim ringkasan aktivitas perpustakaan (total buku, anggota, peminjaman, keterlambatan) langsung ke akun Kepala Sekolah.</p>
+      </div>
+
+      <div class="form-card" style="margin-bottom:24px;">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Kirim Kepada *</label>
+            <select id="input-penerima-laporan" class="form-input">
+              <option value="">-- Pilih Kepala Sekolah --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Judul Laporan *</label>
+            <input type="text" id="input-judul-laporan" class="form-input" placeholder="Contoh: Laporan Bulanan Perpustakaan">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:12px;">
+          <label>Catatan Tambahan (opsional)</label>
+          <textarea id="input-isi-laporan" class="form-input" rows="3" placeholder="Tambahkan catatan atau konteks untuk Kepala Sekolah..."></textarea>
+        </div>
+        <div id="laporan-preview-ringkasan" class="laporan-preview-box"></div>
+        <div style="display:flex; gap:10px; margin-top:14px;">
+          <button class="btn-ghost" id="btn-download-laporan-excel" style="flex:1;" type="button">
+            <i class="fa-solid fa-file-excel"></i> Download Excel
+          </button>
+          <button class="btn-primary" id="btn-kirim-laporan" style="flex:1;">
+            <i class="fa-solid fa-paper-plane"></i> Kirim Laporan Sekarang
+          </button>
+        </div>
+      </div>
+
+      <h4 style="margin:20px 0 10px;">Riwayat Laporan Terkirim</h4>
+      <div id="riwayat-laporan-terkirim"></div>
+    </div>
+
+    <!-- TAB: LAPORAN MASUK (khusus kepala sekolah) -->
+    <div class="tab-panel hidden" id="tab-laporan-masuk">
+      <div class="panel-header">
+        <h3>📥 Laporan Masuk dari Admin</h3>
+        <p>Daftar laporan ringkasan perpustakaan yang dikirim oleh Admin.</p>
+      </div>
+      <div id="daftar-laporan-masuk"></div>
+    </div>
+ 
+    <!-- STUDENT/GURU DASHBOARD — QR kartu anggota dihapus -->
+    <div id="student-dashboard" class="hidden">
+      <!-- STUDENT STATS -->
+      <div class="student-stats-grid" id="student-stats">
+        <div class="stat-card sc-blue">
+          <div class="sc-icon"><i class="fa-solid fa-book-open"></i></div>
+          <div class="sc-info"><div class="sc-num" id="ss-active-borrows">0</div><div class="sc-label">Sedang Dipinjam</div></div>
+        </div>
+        <div class="stat-card sc-green">
+          <div class="sc-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <div class="sc-info"><div class="sc-num" id="ss-total-borrowed">0</div><div class="sc-label">Pernah Dipinjam</div></div>
+        </div>
+        <div class="stat-card sc-yellow">
+          <div class="sc-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <div class="sc-info"><div class="sc-num" id="ss-total-returned">0</div><div class="sc-label">Total Dikembalikan</div></div>
+        </div>
+      </div>
+      <div class="my-books-section">
+        <h3 class="section-mini-title">📚 Buku Yang Sedang Dipinjam</h3>
+        <div class="borrow-list" id="daftar-pinjaman"></div>
+      </div>
+      <div class="sp-student-wrap" id="layanan-siswa">
+        <div id="sipus-root-student"></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- LAPORAN -->
+<section id="laporan" class="page-section hidden">
+  <div class="container">
+    <div class="section-header">
+      <h2>Laporan <span class="gradient-text">Aktivitas</span></h2>
+      <p>Riwayat lengkap transaksi peminjaman dan pengembalian buku perpustakaan</p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div id="laporan-summary" class="laporan-summary-grid"></div>
+
+    <!-- TOOLBAR -->
+    <div class="report-toolbar-card">
+      <div class="report-toolbar-top">
+        <div class="search-wrap-laporan">
+          <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:14px;"></i>
+          <input type="text" id="laporan-search" class="form-input laporan-search-input" placeholder="Cari nama anggota atau judul buku...">
+        </div>
+      </div>
+      <div class="report-toolbar-bottom">
+        <div class="date-filter-group">
+          <div class="filter-label"><i class="fa-solid fa-filter"></i> Filter:</div>
+          <input type="date" id="filter-tanggal" class="form-input filter-select" title="Filter berdasarkan tanggal spesifik">
+          <button class="btn-reset-filter" id="btn-reset-filter"><i class="fa-solid fa-rotate-left"></i> Reset Filter</button>
+        </div>
+        <div class="result-count-wrap">
+          <span class="result-count-badge" id="laporan-result-count">0 transaksi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table" id="history-table">
+        <thead>
+          <tr>
+            <th><i class="fa-solid fa-user" style="margin-right:6px;opacity:0.7;"></i>Nama</th>
+            <th>NIS/NUPTK</th>
+            <th>Role</th>
+            <th><i class="fa-solid fa-book" style="margin-right:6px;opacity:0.7;"></i>Judul Buku</th>
+            <th>Aktivitas</th>
+            <th><i class="fa-solid fa-clock" style="margin-right:6px;opacity:0.7;"></i>Waktu Pinjam</th>
+            <th>Jatuh Tempo</th>
+            <th>Waktu Kembali</th>
+          </tr>
+        </thead>
+        <tbody id="table-history-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+ 
+<!-- KATALOG -->
+<section id="katalog" class="page-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Katalog <span class="gradient-text">Buku</span></h2>
+      <p>Temukan buku favoritmu dari ribuan koleksi perpustakaan kami</p>
+    </div>
+    <div class="katalog-controls">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass search-ic"></i>
+        <input type="text" id="search-input" class="search-input" placeholder="Cari judul, pengarang, atau kategori...">
+        <button class="clear-btn hidden" id="clear-search"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="filter-chips" id="kategori-chips">
+        <button class="chip active" onclick="filterKategori('semua',this)">Semua</button>
+      </div>
+    </div>
+    <div class="books-grid" id="katalog-container"></div>
+    <div class="pagination" id="pagination-controls"></div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer id="kontak" class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-container">
+          <div class="logo-icon hidden" id="footer-logo-icon-default"><i class="fa-solid fa-book-open"></i></div>
+          <img id="footer-logo-img-custom" src="public/asset/logo sman 15.jpeg" alt="Logo" class="logo-img-custom" onerror="this.classList.add('hidden'); document.getElementById('footer-logo-icon-default').classList.remove('hidden');">
+        </div>
+        <span class="logo-text">Library</span>
+      </div>
+      <p>Portal perpustakaan digital SMAN 15 Kota Tangerang — memberikan akses pengetahuan yang mudah dan modern.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <p>Jl. Raya Villa Tangerang Indah, RT.001/RW.011, Periuk, Kota Tangerang</p>
+      <p style="margin-top:8px;">sman15tangerang@gmail.com</p>
+      <p>(021) 5513466</p>
+      <p>sman15tangerang.sch.id</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu Cepat</h4>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#katalog">Katalog Buku</a></li>
+        <li><a href="#kontak">Hubungi Kami</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom-full">
+      <p>© 2026 SMAN 15 Kota Tangerang · Library v2.0 · All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+ 
+<!-- ===== MODALS ===== -->
+ 
+<!-- LOGIN MODAL -->
+<div id="login-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="close-login-modal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon-header login-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+    <h2 class="modal-title">Login Portal</h2>
+    <p class="modal-subtitle">Masuk sesuai peranmu di perpustakaan</p>
+ 
+    <div class="role-selector">
+      <button class="role-btn active" data-role="siswa_guru" onclick="selectRole('siswa_guru',this)"><i class="fa-solid fa-user-graduate"></i> Siswa &amp; Guru</button>
+      <button class="role-btn" data-role="admin" onclick="selectRole('admin',this)"><i class="fa-solid fa-shield-halved"></i> Pustakawan</button>
+    </div>
+ 
+    <div class="form-group" id="login-id-group">
+      <label id="login-id-label">Nomor Induk (NIS/NUPTK)</label>
+      <div class="input-wrap"><i class="fa-solid fa-id-card input-icon"></i><input type="text" id="input-nis" placeholder="Masukkan NIS (Siswa) atau NUPTK (Guru)" class="form-input"></div>
+    </div>
+
+    <!-- Password hanya muncul untuk Admin -->
+    <div class="form-group" id="login-password-group" style="display:none;">
+      <label>Password Pustakawan</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock input-icon"></i><input type="password" id="input-password" placeholder="Masukkan password" class="form-input"><button class="toggle-pw" onclick="togglePw('input-password')"><i class="fa-solid fa-eye"></i></button></div>
+    </div>
+ 
+    <button id="btn-submit-login" class="btn-primary" style="width:100%;"><i class="fa-solid fa-right-to-bracket"></i> Masuk</button>
+    <div class="modal-links">
+      <span onclick="showRegister()">Belum punya akun? Daftar Disini</span>
+      <span onclick="showForgot()" style="margin-left:12px;">Lupa Password?</span>
+    </div>
+  </div>
+</div>
+ 
+<!-- FORGOT PASSWORD MODAL -->
+<div id="forgot-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="close-forgot-modal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon-header login-icon"><i class="fa-solid fa-key"></i></div>
+    <h2 class="modal-title">Reset Password</h2>
+    <p class="modal-subtitle">Masukkan data akun admin untuk reset password</p>
+    <div class="form-group">
+      <label>Username Pustakawan</label>
+      <div class="input-wrap"><i class="fa-solid fa-id-card input-icon"></i><input type="text" id="forgot-nis" placeholder="Username Pustakawan" class="form-input"></div>
+    </div>
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <div class="input-wrap"><i class="fa-solid fa-user input-icon"></i><input type="text" id="forgot-nama" placeholder="Nama lengkap" class="form-input"></div>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock input-icon"></i><input type="password" id="forgot-password" placeholder="Password (6-10 karakter)" class="form-input"></div>
+    </div>
+    <div class="form-group">
+      <label>Konfirmasi Password</label>
+      <div class="input-wrap"><i class="fa-solid fa-lock input-icon"></i><input type="password" id="forgot-password-confirm" placeholder="Ulangi password baru" class="form-input"></div>
+    </div>
+    <button id="btn-submit-forgot" class="btn-primary" style="width:100%;"><i class="fa-solid fa-key"></i> Reset Password</button>
+    <div class="modal-links"><span onclick="showLogin()">Kembali ke Login</span></div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div id="register-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="close-register-modal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon-header register-icon"><i class="fa-solid fa-user-plus"></i></div>
+    <h2 class="modal-title">Daftar Akun</h2>
+    <p class="modal-subtitle">Buat akun anggota baru perpustakaan</p>
+ 
+    <div class="role-selector">
+      <button class="role-btn active" data-role="siswa" onclick="selectRegRole('siswa',this)"><i class="fa-solid fa-user-graduate"></i> Siswa</button>
+      <button class="role-btn" data-role="guru" onclick="selectRegRole('guru',this)"><i class="fa-solid fa-chalkboard-user"></i> Guru</button>
+    </div>
+ 
+    <div class="form-group">
+      <label id="reg-id-label">Nomor Induk Siswa (NIS)</label>
+      <div class="input-wrap"><i class="fa-solid fa-id-card input-icon"></i><input type="text" id="reg-nis" placeholder="NIS / NUPTK" class="form-input"></div>
+    </div>
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <div class="input-wrap"><i class="fa-solid fa-user input-icon"></i><input type="text" id="reg-nama" placeholder="Nama lengkap" class="form-input"></div>
+    </div>
+    <!-- Field password dihapus untuk siswa/guru -->
+    <button id="btn-submit-register" class="btn-primary" style="width:100%;"><i class="fa-solid fa-user-plus"></i> Daftar Sekarang</button>
+    <div class="modal-links"><span onclick="showLogin()">Sudah punya akun? Login</span></div>
+  </div>
+</div>
+ 
+<!-- EDIT BUKU MODAL -->
+<div id="edit-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="close-edit-modal"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="modal-title" style="margin-bottom:20px;"><i class="fa-solid fa-pen-to-square"></i> Edit Buku</h2>
+    <div class="form-group"><label>Judul Buku</label><input type="text" id="edit-judul" class="form-input"></div>
+    <div class="form-group"><label>Pengarang</label><input type="text" id="edit-pengarang" class="form-input"></div>
+    <div class="form-group"><label>Kategori</label>
+      <select id="edit-kategori" class="form-input"></select>
+    </div>
+    <div class="form-group"><label>Jumlah Stok</label><input type="number" id="edit-stok" class="form-input" min="0"></div>
+    <div class="form-group"><label>Penerbit</label><input type="text" id="edit-penerbit" class="form-input" placeholder="Nama penerbit"></div>
+    <div class="form-group"><label>Tahun Terbit</label><input type="number" id="edit-tahun" class="form-input" placeholder="Contoh: 2023" min="1900" max="2099"></div>
+    <div class="form-group"><label>ISBN / ISSN</label><input type="text" id="edit-isbn" class="form-input" placeholder="Contoh: 978-602-xxx-xxx"></div>
+    <div class="form-group">
+      <label>Cover Buku</label>
+      <div class="cover-input-group">
+        <div class="cover-tabs">
+          <button type="button" class="cover-tab active" onclick="switchCoverTab('url-edit', this)"><i class="fa-solid fa-link"></i> URL</button>
+          <button type="button" class="cover-tab" onclick="switchCoverTab('upload-edit', this)"><i class="fa-solid fa-upload"></i> Upload File</button>
+        </div>
+        <div id="url-edit" class="cover-tab-panel">
+          <input type="text" id="edit-cover" class="form-input" placeholder="Paste URL langsung atau link Google Images...">
+          <p class="cover-hint"><i class="fa-solid fa-lightbulb"></i> Bisa paste link dari Google Images (otomatis diekstrak), atau URL gambar langsung.</p>
+        </div>
+        <div id="upload-edit" class="cover-tab-panel hidden">
+          <label class="file-upload-zone" id="upload-zone-edit">
+            <input type="file" id="input-cover-file-edit" accept="image/*" style="display:none;">
+            <div class="upload-zone-inner">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Klik atau drag & drop gambar di sini</span>
+              <small>JPG, PNG, WEBP (maks 2MB)</small>
+            </div>
+            <img id="preview-edit" class="upload-preview hidden" alt="Preview">
+          </label>
+        </div>
+      </div>
+    </div>
+    <button id="btn-simpan-edit" class="btn-primary" style="width:100%; background: var(--green);">Simpan Perubahan</button>
+  </div>
+</div>
+ 
+<!-- DETAIL BUKU MODAL -->
+<div id="detail-modal" class="modal-overlay hidden">
+  <div class="modal-box modal-box-wide">
+    <button class="modal-close" id="close-detail-modal"><i class="fa-solid fa-xmark"></i></button>
+    <div class="detail-layout">
+      <div class="detail-left">
+        <img id="detail-cover" src="" alt="Cover" class="detail-img" onerror="this.onerror=null;this.src=coverFallback(document.getElementById('detail-judul').textContent)">
+        <div id="detail-action-container"></div>
+      </div>
+      <div class="detail-right">
+        <div class="detail-category-badge" id="detail-kategori-badge">Kategori</div>
+        <h2 class="detail-title" id="detail-judul">Judul Buku</h2>
+        <p class="detail-author" id="detail-pengarang">Pengarang</p>
+        <div class="detail-meta">
+          <div class="meta-row"><span class="meta-label">Penerbit</span><span id="detail-penerbit">—</span></div>
+          <div class="meta-row"><span class="meta-label">Tahun Terbit</span><span id="detail-tahun">—</span></div>
+          <div class="meta-row"><span class="meta-label">ISBN/ISSN</span><span id="detail-isbn">—</span></div>
+          <div class="meta-row"><span class="meta-label">Ketersediaan</span><span id="detail-stok-info">—</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- QR DISPLAY MODAL -->
+<div id="qr-display-modal" class="modal-overlay hidden">
+  <div class="modal-box qr-modal-box" style="text-align:center;">
+    <button class="modal-close" id="close-qr-display"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon-header qr-icon"><i class="fa-solid fa-qrcode"></i></div>
+    <h2 class="modal-title" id="qr-title">QR Transaksi</h2>
+    <p class="modal-subtitle">Tunjukkan QR ini ke Admin untuk diproses</p>
+    <p class="modal-subtitle" id="qr-peminjam-info" style="font-weight:700; margin-top:2px;">Peminjam</p>
+
+    <!-- Daftar buku (mendukung 1 atau lebih buku dalam satu QR) -->
+    <div id="qr-book-list" class="qr-book-list"></div>
+
+    <div id="qr-code-container" class="qr-code-frame"></div>
+
+    <p id="qr-instructions" class="qr-instructions"></p>
+    <div class="qr-status-pulse" id="qr-status-pulse">
+      <span class="qr-pulse-dot"></span> Menunggu konfirmasi dari Admin…
+    </div>
+  </div>
+</div>
+ 
+<!-- QR SCAN MODAL -->
+<div id="qr-scan-modal" class="modal-overlay hidden">
+  <div class="modal-box qr-modal-box">
+    <button class="modal-close" id="close-qr-scan"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon-header scan-icon"><i class="fa-solid fa-camera"></i></div>
+    <h2 class="modal-title">Scan QR Peminjaman</h2>
+    <p class="modal-subtitle">Arahkan kamera ke QR Code peminjaman milik siswa/guru</p>
+
+    <div id="qr-reader" class="qr-reader-frame"></div>
+    <p class="scan-hint"><i class="fa-solid fa-circle-info"></i> Tunjukkan QR dengan posisi tegak dan pencahayaan cukup. Kamera akan membaca otomatis tanpa perlu menempelkan kode.</p>
+  </div>
+</div>
+
+<!-- KONFIRMASI TRANSAKSI MODAL (pengganti confirm() bawaan browser) -->
+<div id="confirm-modal" class="modal-overlay hidden">
+  <div class="modal-box confirm-modal-box" style="text-align:center;">
+    <div class="modal-icon-header confirm-icon" id="confirm-icon"><i class="fa-solid fa-circle-question"></i></div>
+    <h2 class="modal-title" id="confirm-title">Konfirmasi</h2>
+
+    <div class="confirm-book-chip qr-book-chip" id="confirm-book-chip">
+      <img id="confirm-book-cover" src="" alt="" class="qr-book-cover">
+      <div class="qr-book-info" style="text-align:left;">
+        <div class="qr-book-title" id="confirm-book-title">Judul Buku</div>
+        <div class="qr-book-sub" id="confirm-book-sub">Detail transaksi</div>
+      </div>
+    </div>
+
+    <p class="modal-subtitle" id="confirm-message" style="margin-top:16px;">Apakah Anda yakin?</p>
+    <div class="confirm-actions">
+      <button class="btn-ghost" id="confirm-cancel-btn" style="flex:1;">Batal</button>
+      <button class="btn-primary" id="confirm-ok-btn" style="flex:1;"><i class="fa-solid fa-check"></i> Ya, Setujui</button>
+    </div>
+  </div>
+</div>
+
+<!-- KERANJANG PINJAM (pilih beberapa buku -> 1 QR Code) -->
+<div id="borrow-cart-bar" class="borrow-cart-bar hidden">
+  <div class="cart-bar-inner">
+    <div class="cart-bar-info">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span id="cart-count-text">0 buku dipilih</span>
+    </div>
+    <div class="cart-bar-actions">
+      <button class="btn-ghost" onclick="batalkanBorrowCart()">Batal</button>
+      <button class="btn-primary" onclick="buatQRDariCart()"><i class="fa-solid fa-qrcode"></i> Buat QR Pinjam</button>
+    </div>
+  </div>
+</div>
+
+<!-- KERANJANG KEMBALI (pilih beberapa buku -> 1 QR Code pengembalian) -->
+<div id="return-cart-bar" class="borrow-cart-bar return-cart-bar hidden">
+  <div class="cart-bar-inner">
+    <div class="cart-bar-info">
+      <i class="fa-solid fa-rotate-left"></i>
+      <span id="return-cart-count-text">0 buku dipilih</span>
+    </div>
+    <div class="cart-bar-actions">
+      <button class="btn-ghost" onclick="batalkanReturnCart()">Batal</button>
+      <button class="btn-success" onclick="buatQRDariReturnCart()"><i class="fa-solid fa-qrcode"></i> Buat QR Kembalikan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-container"></div>
+ 
+<script src="public/index.js?v=4"></script>
+<script src="public/sipus.js?v=3"></script>
+<script src="public/modern.js?v=3"></script>
+</body>
+</html>

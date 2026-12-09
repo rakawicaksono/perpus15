@@ -1,0 +1,463 @@
+{
+ "buku": [
+  {
+   "id": 1,
+   "judul": "Matematika Diskrit",
+   "pengarang": "Rinaldi Munir",
+   "kategori": "Referensi Akademik",
+   "stok": 5,
+   "cover": "https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=400&q=80",
+   "penerbit": "Informatika",
+   "tahun": 2016,
+   "isbn": null,
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 2,
+   "judul": "Sejarah Dunia Modern",
+   "pengarang": "J.M. Roberts",
+   "kategori": "Ilmu Sosial",
+   "stok": 2,
+   "cover": "https://images.unsplash.com/photo-1461360228754-6e81c478b882?w=400&q=80",
+   "penerbit": "Gramedia",
+   "tahun": 2010,
+   "isbn": null,
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 3,
+   "judul": "Pemrograman Web Dasar",
+   "pengarang": "Romi Satria Wahono",
+   "kategori": "Teknologi",
+   "stok": 8,
+   "cover": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&q=80",
+   "penerbit": "Andi Offset",
+   "tahun": 2019,
+   "isbn": null,
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 4,
+   "judul": "Fisika Kuantum Dasar",
+   "pengarang": "Yohanes Surya",
+   "kategori": "Sains",
+   "stok": 3,
+   "cover": "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=400&q=80",
+   "penerbit": "Kandel",
+   "tahun": 2015,
+   "isbn": null,
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 5,
+   "judul": "Laskar Pelangi",
+   "pengarang": "Andrea Hirata",
+   "kategori": "Fiksi",
+   "stok": 3,
+   "cover": "https://mojokstore.com/wp-content/uploads/2019/07/Laskar-Pelangi-600x890.jpg",
+   "penerbit": "Bentang Pustaka",
+   "tahun": 2005,
+   "isbn": null,
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 6,
+   "judul": "Algoritma dan Pemrograman",
+   "pengarang": "Thomas H. Cormen",
+   "kategori": "Teknologi",
+   "stok": 4,
+   "cover": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400&q=80",
+   "penerbit": "MIT Press",
+   "tahun": 2009,
+   "isbn": null,
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 7,
+   "judul": "Bumi Manusia",
+   "pengarang": "Pramoedya Ananta Toer",
+   "kategori": "Fiksi",
+   "stok": 10,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1565658920i/1398034.jpg",
+   "penerbit": "Lentera Dipantara",
+   "tahun": 1980,
+   "isbn": 0,
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 8,
+   "judul": "Laut Bercerita",
+   "pengarang": "Leila S. Chudori",
+   "kategori": "Fiksi",
+   "stok": 10,
+   "cover": "https://www.gramedia.com/blog/content/images/2020/08/laut-bercerita-leila-s-chudori_gramedia.jpg",
+   "penerbit": "Kepustakaan Populer Gramedia (KPG)",
+   "tahun": 2017,
+   "isbn": 0,
+   "created_at": "2026-07-31 13:37:12"
+  },
+  {
+   "id": 9,
+   "judul": "Atomic Habits: Perubahan Kecil yang memberikan hasil luar biasa",
+   "pengarang": "James Clear",
+   "kategori": "Non Fiksi",
+   "stok": 50,
+   "cover": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEg_OEG43T4_sIpM8HJhO-JXjFtcMzhEzumXkzqOA4pzxCx6T3DZNOMJ4Sn8E8OsST_QlMgfNiPbY3HqBqhAofPkMQiaYGCKFc2xafvahgzxuWak6wFazksddcKBUoB8vX1JzMctDylXFLaft2H3IM5K_b69-l76ADmeB6rplHtWb5Yrk83Mcv6xDSp2k9/s298/Atomic Habit.png",
+   "penerbit": "Gramedia Pustaka Utama",
+   "tahun": 2018,
+   "isbn": 2147483647,
+   "created_at": "2026-07-31 13:46:59"
+  },
+  {
+   "id": 10,
+   "judul": "The Let Them Theory",
+   "pengarang": "Mel Robbins",
+   "kategori": "Non Fiksi",
+   "stok": 20,
+   "cover": "https://cdn.gramedia.com/uploads/product-metas/t0-eee-l7x.jpg",
+   "penerbit": "",
+   "tahun": 2025,
+   "isbn": 978,
+   "created_at": "2026-07-31 13:53:02"
+  },
+  {
+   "id": 13,
+   "judul": "Better Than Before: Mastering the Habits of Our Everyday Lives",
+   "pengarang": "Gretchen Rubin",
+   "kategori": "Non Fiksi",
+   "stok": 30,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1415588203i/22889767.jpg",
+   "penerbit": "Crown",
+   "tahun": 2015,
+   "isbn": 2147483647,
+   "created_at": "2026-08-17 12:17:06"
+  },
+  {
+   "id": 14,
+   "judul": "A Bend in The River",
+   "pengarang": "V.S. NAipaul",
+   "kategori": "novel",
+   "stok": 26,
+   "cover": "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1353691563i/5845.jpg",
+   "penerbit": "Basabasi",
+   "tahun": 1979,
+   "isbn": 978,
+   "created_at": "2026-08-17 12:24:59"
+  },
+  {
+   "id": 15,
+   "judul": "The Psychology of Money",
+   "pengarang": "Morgan Housel",
+   "kategori": "Non Fiksi",
+   "stok": 40,
+   "cover": "https://m.media-amazon.com/images/I/71si36sM1BL._AC_UF1000,1000_QL80_.jpg",
+   "penerbit": "",
+   "tahun": 2020,
+   "isbn": 978,
+   "created_at": "2026-08-18 03:05:44"
+  }
+ ],
+ "kategori": [
+  {
+   "id": 1,
+   "nama_kategori": "Referensi Akademik",
+   "keterangan": "Buku penunjang pembelajaran dan referensi akademik",
+   "created_at": "2026-08-02 00:00:00"
+  },
+  {
+   "id": 2,
+   "nama_kategori": "Teknologi",
+   "keterangan": "Buku seputar teknologi dan pemrograman",
+   "created_at": "2026-08-02 00:00:00"
+  },
+  {
+   "id": 3,
+   "nama_kategori": "Fiksi",
+   "keterangan": "Buku cerita fiksi/novel",
+   "created_at": "2026-08-02 00:00:00"
+  },
+  {
+   "id": 4,
+   "nama_kategori": "Non Fiksi",
+   "keterangan": "Buku non fiksi dan pengembangan diri",
+   "created_at": "2026-08-02 00:00:00"
+  },
+  {
+   "id": 5,
+   "nama_kategori": "Ilmu Sosial",
+   "keterangan": "Buku seputar ilmu sosial",
+   "created_at": "2026-08-02 00:00:00"
+  },
+  {
+   "id": 6,
+   "nama_kategori": "Sains",
+   "keterangan": "Buku seputar sains dan pengetahuan alam",
+   "created_at": "2026-08-02 00:00:00"
+  },
+  {
+   "id": 7,
+   "nama_kategori": "novel",
+   "keterangan": null,
+   "created_at": "2026-08-12 06:45:03"
+  }
+ ],
+ "laporan": [
+  {
+   "id": 1,
+   "id_pengirim": 1,
+   "id_penerima": 3,
+   "judul": "agustus",
+   "isi": "",
+   "total_buku": 113,
+   "total_anggota": 5,
+   "total_dipinjam": 2,
+   "total_terlambat": 0,
+   "dibaca": 1,
+   "dikirim_pada": "2026-08-15 03:18:25"
+  }
+ ],
+ "pengguna": [
+  {
+   "id": 1,
+   "nis": "admin",
+   "nama": "Pustakawan",
+   "password": "123412",
+   "role": "admin",
+   "created_at": "2026-07-31 13:17:38"
+  },
+  {
+   "id": 2,
+   "nis": "G003",
+   "nama": "Diky Onasis,SE,MM",
+   "password": "",
+   "role": "guru",
+   "created_at": "2026-07-31 13:23:11"
+  },
+  {
+   "id": 3,
+   "nis": "G001",
+   "nama": "Niniek Nurcahya,S.Pd ,M.Pd",
+   "password": "",
+   "role": "kepala-sekolah",
+   "created_at": "2026-07-31 13:23:30"
+  },
+  {
+   "id": 4,
+   "nis": "123",
+   "nama": "raka",
+   "password": "",
+   "role": "siswa",
+   "created_at": "2026-07-31 13:32:56"
+  },
+  {
+   "id": 5,
+   "nis": "124",
+   "nama": "sella",
+   "password": "",
+   "role": "siswa",
+   "created_at": "2026-07-31 13:33:25"
+  },
+  {
+   "id": 6,
+   "nis": "G002",
+   "nama": "Lasiman, S.Pd,MM",
+   "password": "",
+   "role": "guru",
+   "created_at": "2026-08-13 16:38:49"
+  }
+ ],
+ "riwayat_transaksi": [
+  {
+   "id": 1,
+   "id_pengguna": 4,
+   "id_buku": 8,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-07-31 13:54:00",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": "2026-07-31 13:54:22"
+  },
+  {
+   "id": 2,
+   "id_pengguna": 4,
+   "id_buku": 8,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 0,
+   "waktu": "2026-07-31 13:54:22",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  },
+  {
+   "id": 3,
+   "id_pengguna": 6,
+   "id_buku": 7,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-08-13 16:39:51",
+   "waktu_jatuh_tempo": "2026-08-20 11:39:51",
+   "waktu_kembali": "2026-09-14 02:16:47"
+  },
+  {
+   "id": 4,
+   "id_pengguna": 6,
+   "id_buku": 9,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-08-13 16:39:51",
+   "waktu_jatuh_tempo": "2026-08-20 11:39:51",
+   "waktu_kembali": "2026-08-13 11:41:51"
+  },
+  {
+   "id": 5,
+   "id_pengguna": 5,
+   "id_buku": 8,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-08-13 16:40:02",
+   "waktu_jatuh_tempo": "2026-08-20 11:40:02",
+   "waktu_kembali": "2026-08-13 11:41:31"
+  },
+  {
+   "id": 6,
+   "id_pengguna": 5,
+   "id_buku": 6,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-08-13 16:40:02",
+   "waktu_jatuh_tempo": "2026-08-20 11:40:02",
+   "waktu_kembali": "2026-08-13 11:41:31"
+  },
+  {
+   "id": 7,
+   "id_pengguna": 5,
+   "id_buku": 5,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-08-13 16:40:02",
+   "waktu_jatuh_tempo": "2026-08-20 11:40:02",
+   "waktu_kembali": "2026-08-17 07:21:00"
+  },
+  {
+   "id": 8,
+   "id_pengguna": 5,
+   "id_buku": 8,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 0,
+   "waktu": "2026-08-13 16:41:31",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  },
+  {
+   "id": 9,
+   "id_pengguna": 5,
+   "id_buku": 6,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 0,
+   "waktu": "2026-08-13 16:41:31",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  },
+  {
+   "id": 10,
+   "id_pengguna": 6,
+   "id_buku": 9,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 0,
+   "waktu": "2026-08-13 16:41:51",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  },
+  {
+   "id": 11,
+   "id_pengguna": 5,
+   "id_buku": 5,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 0,
+   "waktu": "2026-08-17 12:21:00",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  },
+  {
+   "id": 12,
+   "id_pengguna": 4,
+   "id_buku": 3,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-09-14 07:15:39",
+   "waktu_jatuh_tempo": "2026-09-21 02:15:39",
+   "waktu_kembali": "2026-09-14 02:40:40"
+  },
+  {
+   "id": 13,
+   "id_pengguna": 4,
+   "id_buku": 2,
+   "tipe": "pinjam",
+   "status": "dikembalikan",
+   "kondisi_buku": null,
+   "denda": 0,
+   "waktu": "2026-09-14 07:15:39",
+   "waktu_jatuh_tempo": "2026-09-21 02:15:39",
+   "waktu_kembali": "2026-09-14 02:40:40"
+  },
+  {
+   "id": 14,
+   "id_pengguna": 6,
+   "id_buku": 7,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 240000,
+   "waktu": "2026-09-14 07:16:47",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  },
+  {
+   "id": 15,
+   "id_pengguna": 4,
+   "id_buku": 3,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 0,
+   "waktu": "2026-09-14 07:40:40",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  },
+  {
+   "id": 16,
+   "id_pengguna": 4,
+   "id_buku": 2,
+   "tipe": "kembali",
+   "status": "dikembalikan",
+   "kondisi_buku": "baik",
+   "denda": 0,
+   "waktu": "2026-09-14 07:40:40",
+   "waktu_jatuh_tempo": null,
+   "waktu_kembali": null
+  }
+ ]
+}

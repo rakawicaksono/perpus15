@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.db-*
+seed.json
+public/api/config.php
+infinityfree/users-seed.sql
+infinityfree/admin-seed.sql
